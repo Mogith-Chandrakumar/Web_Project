@@ -1,0 +1,93 @@
+    :root{
+      --primary:#1e90ff; /* blue accent */
+      --muted:#6c757d;
+      --card-radius:12px;
+      --sidebar-width:250px;
+    }
+
+    body{
+      background:#f6f8fb;
+      color:#222;
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-height:100vh;
+      background: #ffffff;
+      border-right: 1px solid #e9eef6;
+      padding: 1rem;
+      position: fixed;
+      top:0; left:0;
+      overflow:auto;
+    }
+    .sidebar .brand {
+      font-weight:700;
+      color:var(--primary);
+      display:flex;
+      gap:.5rem;
+      align-items:center;
+      margin-bottom:1rem;
+    }
+    .sidebar .nav-link {
+      color:#495057;
+      border-radius:8px;
+      padding:.6rem .75rem;
+      margin-bottom:.25rem;
+    }
+    .sidebar .nav-link.active, .sidebar .nav-link:hover {
+      background: linear-gradient(90deg, rgba(30,144,255,0.08), rgba(30,144,255,0.04));
+      color:var(--primary);
+      font-weight:600;
+    }
+
+    /* Content area */
+    .content {
+      margin-left: var(--sidebar-width);
+      padding: 1.25rem;
+    }
+
+    /* Top nav */
+    .topbar {
+      background: #fff;
+      border-radius: var(--card-radius);
+      padding:.55rem 1rem;
+      box-shadow: 0 2px 6px rgba(22,30,45,0.03);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+
+    /* Cards */
+    .stat-card {
+      border-radius: var(--card-radius);
+      background: #fff;
+      padding:1rem;
+      box-shadow: 0 2px 10px rgba(18,30,70,0.03);
+    }
+    .stat-card .title { color:var(--muted); font-size:.9rem; }
+    .stat-card .value { font-size:1.45rem; font-weight:700; color:#111; }
+
+    /* Tables */
+    .table-card {
+      border-radius: var(--card-radius);
+      overflow:hidden;
+      background:#fff;
+      padding: .75rem;
+      box-shadow: 0 2px 10px rgba(18,30,70,0.03);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 991px){
+      .sidebar { position:relative; width:100%; min-height:auto; border-right:none; border-bottom:1px solid #eee; }
+      .content { margin-left:0; }
+    }
+
+    /* Small utilities */
+    .muted { color:var(--muted); }
+    .badge-accent { background: linear-gradient(90deg,var(--primary), #2aa7ff); color:#fff; border-radius:8px; padding:.25rem .5rem; font-weight:600; }
+    .action-btn { border-radius:10px; }
+    .table thead th { border-bottom: 2px solid #eef3fb; }
+    .tbl-actions i { cursor:pointer; margin-right:.5rem; }
